@@ -97,7 +97,7 @@ dist generate
 
 ## Docs boundary
 
-All web tooling stays under `docs/`. Vercel uses `docs` as Root Directory and `docs/scripts/should-build.mjs` skips Rust-only production rebuilds.
+All web tooling stays under `docs/`. Vercel uses `docs` as Root Directory. `.github/workflows/docs.yml` runs only when something in `docs/` changes, so Rust changes don't rebuild the site.
 
 ## Release boundary
 
