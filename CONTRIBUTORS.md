@@ -44,6 +44,6 @@ dist generate
 
 Releases produce macOS/Linux/Windows archives, shell and PowerShell installers, the `locguard-cli` npm package, checksums, and GitHub artifact attestations. crates.io publication is intentionally disabled.
 
-The generated npm publish job expects the GitHub Actions secret `NPM_TOKEN`.
+`.github/workflows/publish-npm.yml` publishes the npm package, after `scripts/npm-apple-silicon.mjs` has made its installer tell Apple silicon from Intel. Macs need Apple silicon. The job expects the GitHub Actions secret `NPM_TOKEN`.
 
 For release requests, follow `.agents/skills/release/SKILL.md`.

@@ -5,13 +5,14 @@ members = ["cargo:."]
 cargo-dist-version = "0.32.0"
 ci = ["github"]
 installers = ["shell", "powershell", "npm"]
-publish-jobs = ["npm"]
+# Our own npm job: dist's installer takes a Node under Rosetta for an Intel Mac.
+publish-jobs = ["./publish-npm"]
+github-custom-job-permissions = { "publish-npm" = { contents = "read" } }
 install-path = "CARGO_HOME"
 npm-package = "locguard-cli"
 github-attestations = true
 targets = [
   "aarch64-apple-darwin",
-  "x86_64-apple-darwin",
   "aarch64-unknown-linux-gnu",
   "x86_64-unknown-linux-gnu",
   "x86_64-pc-windows-msvc",
